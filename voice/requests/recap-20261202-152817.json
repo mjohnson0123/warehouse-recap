@@ -1,0 +1,39 @@
+{
+ "model": "gpt-4o-mini-tts",
+ "voice": "ash",
+ "instructions": "You are a calm, confident operations briefing anchor speaking to a COO at 6 AM. Measured pace, clear and crisp, warm but businesslike. Slight emphasis on numbers and risks. No hype, no radio-DJ energy. Pause briefly at periods.",
+ "keys": [
+  "open",
+  "scorecard",
+  "labor",
+  "rootcause",
+  "carriers",
+  "cost",
+  "money",
+  "quality",
+  "inbuilding",
+  "carrierplan",
+  "dock",
+  "timeline",
+  "tactical",
+  "strategic",
+  "close"
+ ],
+ "lines": [
+  "Good morning. This is Warehouse Recap for Northpeak Outfitters, Hagerstown, Thursday, December third. Three things matter today. We're about seven thousand six hundred orders short of capacity. UPS is projected three thousand eight hundred packages over its peak cap. And cost per package is up thirteen point five percent against baseline.",
+  "Yesterday, the building took in forty-eight thousand six hundred twelve orders and shipped forty-six thousand one hundred eighty. On-time ship was ninety-six point four percent, against a ninety-eight percent target. One thousand two hundred eighty-three orders missed their ship-by date, seven hundred ninety-six of them from Zone C. Backlog grew by two thousand four hundred thirty-two, to seven thousand nine hundred forty orders.",
+  "Productivity tells the same story. Zone A beat the standard at one hundred fifty-eight units per hour. Zone B ran close, at one hundred fifty-one. Zone C fell to one hundred eighteen. Across pick and pack, we used fifty more hours than standard, about one thousand two hundred ten dollars in labor.",
+  "The cause was replenishment. Replen ran sixteen hours short of plan, and Zone C pick faces went empty one hundred ninety-eight times between one and five PM. Two hundred fifty-five for the day.",
+  "On the carrier side, UPS handled fifty-seven percent of packages. FedEx and USPS made every pull. UPS missed its eight-thirty PM pull, so one thousand eight hundred fifty packages show as shipped to customers, but have no carrier scan. And two hundred twelve USPS packages labeled since Monday still have no scan at all.",
+  "Shipping cost averaged twelve dollars and nine cents a package. That's up a dollar forty-four, or thirteen point five percent, against the last four Wednesdays. Peak surcharges are ninety-eight cents of that. A shift to faster services added twenty-seven cents, and bigger Zone C cartons added fifteen cents through box-size billing. For the day, that's about sixty-seven thousand dollars over baseline.",
+  "There are two places we're leaving money on the table. First, a rate-shop rule pins some orders to UPS Ground, even when Ground Saver meets the promise date. That cost four thousand nine hundred forty dollars yesterday. Second, last week's UPS invoice billed nineteen thousand two hundred dollars in extra charges. Thirteen thousand six hundred dollars of it is disputable, mostly residential fees on business addresses, and address corrections.",
+  "Accuracy held. Mis-ships ran zero point two one percent, under the zero point two five percent ceiling. Inbound is slipping. Fourteen of sixteen POs arrived, and dock-to-stock averaged thirty hours, against a twenty-four hour target.",
+  "Now, today. As of five AM, fourteen thousand three hundred fifty orders are already in the building: Seven thousand nine hundred forty carried over, and six thousand four hundred ten that dropped overnight. Another forty-five thousand five hundred ninety are forecast through midnight. Everything that must ship today fits inside the plan. But total demand is about fifty-nine thousand nine hundred orders, against planned capacity of fifty-two thousand three hundred. That's a gap of about seven thousand six hundred orders that rolls into Friday.",
+  "At planned capacity, UPS is projected at thirty-one thousand eight hundred packages, including the one thousand eight hundred fifty rolled from last night. That's three thousand eight hundred over its twenty-eight thousand peak cap. FedEx has room, at fourteen thousand six hundred against eighteen thousand. Moving the overflow to FedEx and USPS costs about five hundred fifty dollars at yesterday's rates.",
+  "On the dock, eleven inbound POs are due today. The priority is PO forty-four seventy-one: Four thousand two hundred units at seven AM, releasing three thousand one hundred backordered orders. Outbound, there are twelve LTL and truckload appointments, and two Keystone LTL loads are still unconfirmed.",
+  "Watch the clock today. The priority PO at seven AM. The first unconfirmed load at eleven-thirty AM. Wave three, the largest at eighteen thousand orders, at two PM. And the last UPS pull at eight-thirty PM.",
+  "Four calls to make before nine. Approve about one hundred twenty hours of second-shift overtime. Re-route about three thousand eight hundred UPS packages to FedEx and USPS. Confirm a UPS recovery trailer for the rolled packages. And fast-track PO forty-four seventy-one to Door seven.",
+  "And for this week. Fix the rate-shop rule. At yesterday's rate, it's worth about one hundred forty-eight thousand dollars a month. Dispute thirteen thousand six hundred dollars on the UPS invoice. And protect Zone C replenishment in the afternoon.",
+  "That's Warehouse Recap. Your next briefing is Friday at five-thirty."
+ ]
+}
