@@ -1,0 +1,38 @@
+name: Voice clips
+
+# Push a request file to the voice-jobs branch; this job generates the clips
+# with OpenAI text-to-speech and pushes them back to the same branch.
+on:
+  push:
+    branches: [voice-jobs]
+    paths: ["voice/requests/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voice-jobs
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: voice-jobs
+      - name: Generate clips
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 voice/voice_job.py
+      - name: Push results
+        run: |
+          git config user.name "voice-bot"
+          git config user.email "voice-bot@users.noreply.github.com"
+          git add voice/out
+          git diff --cached --quiet && exit 0
+          git commit -m "Voice clips"
+          for i in 1 2 3; do git pull --rebase -q origin voice-jobs && git push origin HEAD:voice-jobs && exit 0; sleep 5; done
+          exit 1
