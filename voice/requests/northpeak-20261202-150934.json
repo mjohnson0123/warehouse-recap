@@ -1,0 +1,17 @@
+{
+  "model": "gpt-4o-mini-tts",
+  "voice": "ash",
+  "instructions": "You are a calm, confident operations briefing anchor speaking to a COO at 6 AM. Measured pace, clear and crisp, warm but businesslike. Slight emphasis on numbers and risks. No hype, no radio-DJ energy. Pause briefly at periods.",
+  "lines": [
+    "Good morning. Here's your Hagerstown briefing for Thursday, December third.",
+    "Yesterday we shipped forty-six thousand one hundred eighty orders, but took in about twenty-four hundred more than we shipped. Backlog is now seven thousand nine hundred forty.",
+    "Zone C was the drag: one hundred eighteen units per hour against a plan of one fifty-five. Replenishment fell behind, with two hundred fourteen pick-face stockouts.",
+    "UPS missed its second pull, so eighteen hundred fifty packages roll to tonight's six PM pickup. FedEx and USPS were on time.",
+    "Accuracy held, at zero point two one percent mis-ships. Inbound is the concern: dock-to-stock ran thirty-one hours against a twenty-four hour target.",
+    "Now, today.",
+    "We have about sixty thousand orders to ship, and capacity for fifty-two thousand three hundred. Roughly one hundred twenty labor hours on second shift closes that gap.",
+    "Three moments to watch: the hot jacket PO at seven, Wave 3 at two, and the UPS cutoff at six, which is at risk.",
+    "Three calls before nine. Approve the overtime. Lock in an extra UPS trailer. And fast-track PO forty-four seventy-one to Door 7.",
+    "That's your briefing. The next one is Friday at five thirty."
+  ]
+}
