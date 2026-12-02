@@ -1,0 +1,58 @@
+{
+  "id": "northpeak-20261202-150934",
+  "status": "ok",
+  "voice": "ash",
+  "model": "gpt-4o-mini-tts",
+  "clips": [
+    {
+      "index": 0,
+      "file": "line_00.wav",
+      "seconds": 5.5
+    },
+    {
+      "index": 1,
+      "file": "line_01.wav",
+      "seconds": 13.5
+    },
+    {
+      "index": 2,
+      "file": "line_02.wav",
+      "seconds": 12.0
+    },
+    {
+      "index": 3,
+      "file": "line_03.wav",
+      "seconds": 11.3
+    },
+    {
+      "index": 4,
+      "file": "line_04.wav",
+      "seconds": 10.2
+    },
+    {
+      "index": 5,
+      "file": "line_05.wav",
+      "seconds": 2.1
+    },
+    {
+      "index": 6,
+      "file": "line_06.wav",
+      "seconds": 12.15
+    },
+    {
+      "index": 7,
+      "file": "line_07.wav",
+      "seconds": 11.15
+    },
+    {
+      "index": 8,
+      "file": "line_08.wav",
+      "seconds": 12.0
+    },
+    {
+      "index": 9,
+      "file": "line_09.wav",
+      "seconds": 4.4
+    }
+  ]
+}
