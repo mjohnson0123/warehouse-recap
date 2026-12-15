@@ -1,42 +1,45 @@
 # Warehouse Recap
 
-Daily morning video briefings for warehouse and fulfillment leaders. Each briefing covers yesterday ("look back"), the day ahead ("today"), and the decisions to make before 9 AM. It is built from WMS data.
+A 6–7 minute broadcast-style morning briefing for e-commerce DC leaders. It covers yesterday's performance, what's already in the building, where today's volume is going, what it costs, and the decisions to make before 9 AM. It's built entirely from WMS, labor, parcel, invoice and dock data.
 
-**Status:** prototype. All numbers are seeded sample data for a fictional brand (Northpeak Outfitters, Hagerstown DC).
+**Status:** demo. Every number comes from a seeded mock database for a fictional brand (Northpeak Outfitters, Hagerstown DC). See [docs/BLUEPRINT.md](docs/BLUEPRINT.md) for the data model, show rundown and decision rules.
 
-## Prototype
+## How it fits together
 
-`prototype/render.py` draws a 77-second 1080p briefing frame by frame with Pillow and encodes it with ffmpeg. There is no audio yet.
-
-| Section | Scene | Seed data |
-|---|---|---|
-| Look back | Headline | 46,180 shipped of 48,612 received, 96.4% on-time ship, backlog 7,940 |
-| | Zones | UPH: A 158, B 151, C 118 vs. plan 155; 214 Zone C pick-face stockouts |
-| | Carriers | UPS 22,410 (missed pull, 1,850 rolled), FedEx 14,920, USPS 8,850; 8 of 9 LTL/TL loads departed on time |
-| | Accuracy and inbound | Mis-ship 0.21%, 312 short picks, dock-to-stock 31 hrs, 14 of 16 POs received |
-| Today | Capacity | 59,940 orders to ship vs. 52,300 capacity (820 hrs × 155 UPH ÷ 2.43 units/order) |
-| | Timeline | Hot PO, LTL appointments, Wave 3, carrier cutoffs |
-| Decisions | Three calls | Overtime, extra UPS trailer, fast-track PO 4471 |
-
-### Run
-
-Requires Python 3 with Pillow, ffmpeg, and the Inter font (`/usr/share/fonts/opentype/inter/`).
-
-```bash
-cd prototype
-# Preview one frame: scene index, seconds into the scene, output file
-python3 render.py still 2 8 zones.png
-
-# Render all scenes, then join them
-mkdir -p out
-python3 render.py scenes out 0 1 2 3 4 5 6 7 8 9
-for i in $(seq 0 9); do echo "file 's0$i.mp4'"; done > out/list.txt
-ffmpeg -f concat -safe 0 -i out/list.txt -c copy -movflags +faststart briefing.mp4
+```
+data/seed.py        -> northpeak.db   mock WMS, LMS, parcel, invoice and dock tables (deterministic)
+data/metrics.py     -> metrics.json   every on-screen figure and every rule-fired decision
+prototype/narration.py -> request     script spelled out for the voice, from metrics.json
+GitHub Action (voice.yml)             OpenAI gpt-4o-mini-tts -> one WAV per segment
+prototype/show.py   -> scene MP4s     broadcast graphics, timed to each narration clip
+prototype/mix.py    -> final MP4      narration + theme music (intro and outro)
 ```
 
-## Next steps
+## Run it
 
-- Replace the hard-coded figures with a data layer (sample WMS schema with seeded tables, then metric queries)
-- Add a narrated voiceover and music bed
-- Build connectors for real WMS platforms (Manhattan, Blue Yonder, Körber, Deposco)
-- Add role-based cuts: COO (multi-site), GM (single building), transportation
+Requires Python 3 with Pillow, numpy and num2words, plus ffmpeg, Inter and Roboto fonts.
+
+```bash
+python3 data/seed.py northpeak.db
+python3 data/metrics.py northpeak.db metrics.json
+python3 prototype/narration.py metrics.json voice/requests/<id>.json prototype/narration.json
+
+# Voice: push the request file to the voice-jobs branch. The Action reads the
+# OPENAI_API_KEY repository secret and pushes clips to voice/out/<id>/.
+# Build timings.json from voice/out/<id>/manifest.json: {segment key: seconds}.
+
+python3 prototype/show.py plan metrics.json timings.json                  # running order
+python3 prototype/show.py still metrics.json cost 7 cost.png               # preview a frame
+python3 prototype/show.py render metrics.json out timings.json 0 1 2 ... 15
+for i in $(seq -w 0 15); do echo "file 's$i.mp4'"; done > out/list.txt
+ffmpeg -f concat -safe 0 -i out/list.txt -c copy out/video.mp4
+python3 prototype/mix.py metrics.json timings.json voice/out/<id> theme.mp3 out/video.mp4 briefing.mp4
+```
+
+The theme music isn't in the repo; pass your own file to `mix.py`.
+
+## Show rundown
+
+Intro · top three · scorecard · labor · root cause · carriers · parcel cost · money left on the table · accuracy and inbound · in the building · carrier load plan · dock and freight · day ahead · decisions before 9 AM · this week · close
+
+`prototype/render.py` is the first 77-second prototype, kept for reference.

@@ -170,16 +170,19 @@ biggest = max(waves, key=lambda w: w[2])
 M["dock"] = dict(asn_count=asn_today[0], asn_units=asn_today[1], priority_po=pri[0], priority_vendor=pri[1], priority_units=pri[2],
                  priority_backorders=pri[3], priority_time=pri[4], priority_door=pri[5], loads=len(appts), tl=sum(a[0] == "TL" for a in appts),
                  unconfirmed=[dict(mode=a[0], carrier=a[1], dest=a[2], time=a[3]) for a in unconf])
+M["appts_today"] = [dict(time=a[3], mode=a[0], carrier=a[1], dest=a[2], confirmed=bool(a[4])) for a in appts]
 M["waves"] = [dict(wave=w, time=t, orders=o) for w, t, o in waves]
+def hm12(x):
+    h, mi = map(int, x.split(":")); return f"{(h - 1) % 12 + 1}:{mi:02d} {'AM' if h < 12 else 'PM'}"
 ups_pulls = qa("SELECT scheduled FROM carrier_pickups WHERE date=? AND carrier='UPS' ORDER BY pull", TD)
 w4 = waves[-1]
 M["ups_pulls_today"] = [p[0] for p in ups_pulls]
 M["timeline"] = [
     dict(time=pri[4], label=f"{pri[0]} arrives", sub=f"{pri[2]:,} units · releases {pri[3]:,} backorders", kind="inbound"),
-    dict(time=unconf[0][3], label=f"{len(unconf)} LTL loads unconfirmed", sub=f"{unconf[0][1]} · {unconf[0][3]} and {unconf[1][3]}", kind="risk"),
+    dict(time=unconf[0][3], label=f"{len(unconf)} LTL loads unconfirmed", sub=f"{unconf[0][1]} · {hm12(unconf[0][3])} and {hm12(unconf[1][3])}", kind="risk"),
     dict(time=biggest[1], label=f"Wave {biggest[0][1:]} release", sub=f"Largest wave · {biggest[2]:,} orders", kind="ops"),
     dict(time=w4[1], label=f"Wave {w4[0][1:]} release", sub=f"{w4[2]:,} orders · last wave", kind="ops"),
-    dict(time=ups_pulls[-1][0], label="Last UPS pull", sub=f"Includes {rolled:,} rolled · projected over cap", kind="risk"),
+    dict(time=ups_pulls[-1][0], label="Last UPS pull", sub=f"{rolled:,} rolled · over cap", kind="risk"),
 ]
 
 # ---------------------------------------------------------------- rules -> decisions (only fire on the data)
