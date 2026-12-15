@@ -1,0 +1,37 @@
+{
+ "model": "gpt-4o-mini-tts",
+ "voice": "ash",
+ "instructions": "You are a calm, confident operations briefing anchor speaking to a food plant's leadership team at 6 AM. Measured pace, clear and crisp, warm but businesslike. Slight emphasis on numbers and risks. No hype. Pause briefly at periods.",
+ "keys": [
+  "headlines",
+  "scorecard",
+  "lines",
+  "l2",
+  "recurring",
+  "l4",
+  "finance",
+  "orders",
+  "today",
+  "recovery",
+  "materials",
+  "decisions",
+  "structural",
+  "close"
+ ],
+ "lines": [
+  "Good morning. This is OpsCast Intelligence for Chesapeake Specialty Foods, Tuesday, December fifteenth. Yesterday the plant made ninety-one point two percent of plan, nine thousand two hundred units short, and Line 2 caused about seventy percent of it. Labor and excess scrap ran four thousand five hundred dollars over plan. Today, demand is about twelve thousand units above capacity, and an almond delivery has slipped. Five decisions need an owner before first shift.",
+  "The scorecard. Ninety-four thousand eight hundred good units against a plan of one hundred four thousand. Plant OEE was seventy-two point nine percent, against a target of eighty point one percent. Labor ran one hundred twenty-eight hours over plan. Unplanned downtime was two hundred seventy-eight minutes, more than double target. Scrap ran three point two percent, and on-time orders fell to ninety-three percent.",
+  "Granola beat plan by six hundred units. Trail Mix was close. Packaged Snacks ran two thousand eight hundred short on quality. And Snack Mix, Line 2, was six thousand four hundred units short, at sixty-five percent OEE.",
+  "Why Line 2? Confirmed in production and maintenance records: The bagger stopped eight times, for one hundred thirty-six minutes, costing about three thousand five hundred units, and changeovers overran by thirty-one minutes. Suspected: Second shift ran at sixty-eight percent of standard speed, with one of three certified bagger operators. Likely, but not yet proven.",
+  "And it's not new. In ninety days, this bagger has failed the same way on fourteen days, losing about twenty-two hours and forty thousand units. Four repairs. None held. The failures are coming closer together.",
+  "On Line 4, rejects jumped from one percent to fourteen percent right after a new pouch film lot. Most were seal failures, and sealer settings haven't changed since November. The film is a likely factor, not a proven cause. Thirteen thousand one hundred units are on quality hold.",
+  "The money. Labor ran three thousand nine hundred eighty-four dollars over plan: Three thousand seventy-two dollars in extra hours, and nine hundred twelve dollars in added overtime premium. Crews were paid through stoppages and re-inspection, so labor per good unit rose from twenty-nine to thirty-six cents. Excess scrap added five hundred sixty dollars. All-in cost per good unit went from a dollar twenty-six to a dollar thirty-seven.",
+  "Three priority-A customer orders are short today, with fifteen thousand five hundred dollars of revenue at risk, led by Blue Heron Grocers. Harborview's order is exposed because product is on hold. No revenue is lost yet.",
+  "Now, today. Demand is one hundred twelve thousand units. Based on staffing, equipment, changeovers, film and recent run rates, capacity is about one hundred thousand. Line 2 is the constraint again, with one certified bagger operator on second shift.",
+  "The recovery plan: Move two certified operators to Line 2's second shift, resequence Line 2 to remove an allergen washdown, repair the bagger before first shift, and add ninety minutes of overtime. Together, about six thousand five hundred units for one thousand seven hundred dollars, less than the sum of the parts because the actions overlap. The last five thousand six hundred units come from moving lower-priority runs with later delivery dates to Wednesday.",
+  "Looking ahead: The almond delivery moved from Wednesday to Friday. Tomorrow needs four thousand two hundred pounds; we'll have two thousand nine hundred. Protect the Piedmont trail mix order first. About eight thousand five hundred units of almond granola are at risk.",
+  "Five decisions before the shift. Maintenance confirms the Line 2 bagger repair plan, before first shift. Quality investigates the Line 4 film and decides disposition, before any held product is released. The plant manager approves the staffing and recovery plan, before shift kickoff. Planning reprioritizes customer orders, by nine AM. And procurement confirms an almond recovery plan, by ten AM.",
+  "Beyond today: A permanent bagger fix, worth an estimated one hundred fifty-six thousand dollars a year, more certified operators on second shift, and qualifying new packaging lots before they reach the line.",
+  "Yesterday was a Line 2 problem, with a quality issue on Line 4. Today is a capacity problem, with a materials risk behind it. Settle the recovery plan, the film, and the almonds this morning. That's your OpsCast briefing."
+ ]
+}
