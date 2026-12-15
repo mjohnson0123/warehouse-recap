@@ -1,0 +1,78 @@
+{
+  "id": "food-20261215-144709",
+  "status": "ok",
+  "voice": "ash",
+  "model": "gpt-4o-mini-tts",
+  "clips": [
+    {
+      "index": 0,
+      "file": "line_00.wav",
+      "seconds": 34.6
+    },
+    {
+      "index": 1,
+      "file": "line_01.wav",
+      "seconds": 29.45
+    },
+    {
+      "index": 2,
+      "file": "line_02.wav",
+      "seconds": 17.0
+    },
+    {
+      "index": 3,
+      "file": "line_03.wav",
+      "seconds": 27.25
+    },
+    {
+      "index": 4,
+      "file": "line_04.wav",
+      "seconds": 17.1
+    },
+    {
+      "index": 5,
+      "file": "line_05.wav",
+      "seconds": 21.8
+    },
+    {
+      "index": 6,
+      "file": "line_06.wav",
+      "seconds": 29.6
+    },
+    {
+      "index": 7,
+      "file": "line_07.wav",
+      "seconds": 13.9
+    },
+    {
+      "index": 8,
+      "file": "line_08.wav",
+      "seconds": 18.85
+    },
+    {
+      "index": 9,
+      "file": "line_09.wav",
+      "seconds": 29.75
+    },
+    {
+      "index": 10,
+      "file": "line_10.wav",
+      "seconds": 18.15
+    },
+    {
+      "index": 11,
+      "file": "line_11.wav",
+      "seconds": 33.65
+    },
+    {
+      "index": 12,
+      "file": "line_12.wav",
+      "seconds": 14.4
+    },
+    {
+      "index": 13,
+      "file": "line_13.wav",
+      "seconds": 16.55
+    }
+  ]
+}
