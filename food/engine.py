@@ -133,6 +133,7 @@ M["l4"] = dict(lot_old="FL-26-1142", lot_new="FL-26-1187", change_at=change_time
                baseline=round(100 * base30, 1), seal_share=round(100 * seal_share), settings_last_changed=settings[0][3][:10], seal_temp=settings[0][1],
                held_units=sum(q for _, q in holds), holds=[dict(sku=s, qty=q) for s, q in holds], lot_remaining=int(lot_left),
                rejects=next(x for x in lines if x["line"] == 4)["rejected"])
+M["l4_batches"] = [dict(time=f"{int(r[3][11:13]) % 12 or 12}{'a' if int(r[3][11:13]) < 12 else 'p'}", rate=round(100 * r[5] / r[4], 1), new=r[8] == "FL-26-1187") for r in b4]
 check("L4 defects step up after lot change", M["l4"]["rate_after"] > 5 * M["l4"]["rate_before"])
 
 # ============================================================ 5. financial intelligence
