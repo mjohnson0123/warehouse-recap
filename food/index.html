@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpsCast Intelligence · Food Production Briefing</title>
+<meta name="description" content="A daily intelligence briefing for food manufacturing leaders, built by connecting ERP, MES, labor, quality, inventory, finance and maintenance data.">
+<meta property="og:title" content="OpsCast Intelligence · Food Production Briefing">
+<meta property="og:description" content="Yesterday's performance, root causes across systems, financial impact, today's capacity and the decisions to make before first shift.">
+<meta property="og:image" content="poster.jpg">
+<style>
+  :root { --bg:#080a0e; --panel:#12161e; --ink:#f0f3f7; --muted:#8893a3; --blue:#2979ff; --coral:#ee6e56; --green:#2ec87c; --teal:#14b8a6; --gold:#f5b032; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display:flex; align-items:center; gap:16px; padding:18px max(4vw,16px); border-bottom:3px solid var(--blue); background:#0d1016; flex-wrap:wrap; }
+  .bug { background:var(--blue); font-weight:800; font-size:22px; padding:8px 12px; }
+  .name { font-weight:800; font-size:22px; letter-spacing:.04em; }
+  .tag { color:var(--muted); font-size:15px; }
+  main { max-width:1180px; margin:0 auto; padding:32px max(4vw,16px) 56px; }
+  h1 { font-size:clamp(28px,4vw,44px); line-height:1.1; margin:0 0 10px; text-wrap:balance; }
+  .sub { color:var(--muted); margin:0 0 24px; max-width:72ch; }
+  video { width:100%; display:block; background:#000; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:16px; margin-top:28px; }
+  .card { background:var(--panel); border-radius:8px; padding:18px 20px; border-left:5px solid var(--blue); }
+  .card:nth-child(2) { border-color:var(--coral); } .card:nth-child(3) { border-color:var(--green); } .card:nth-child(4) { border-color:var(--gold); }
+  .card b { display:block; font-size:15px; letter-spacing:.04em; color:var(--muted); margin-bottom:6px; }
+  .note { color:var(--muted); font-size:14px; margin-top:28px; }
+  a { color:#8fb7ff; }
+</style>
+</head>
+<body>
+<header><span class="bug">OC</span><span class="name">OPSCAST INTELLIGENCE</span><span class="tag">Morning production briefing</span></header>
+<main>
+  <h1>Chesapeake Specialty Foods · Plant 1</h1>
+  <p class="sub">A six-minute briefing for a contract snack manufacturer's leadership team. It covers what happened yesterday and why, what it cost, today's capacity and materials risks, and the decisions to make before first shift.</p>
+  <video controls preload="metadata" poster="poster.jpg" playsinline>
+    <source src="briefing.mp4" type="video/mp4">
+  </video>
+  <div class="grid">
+    <div class="card"><b>CONNECTED SYSTEMS</b>ERP orders, MES, labor, quality, inventory, standard costing and maintenance, kept as seven separate sources and joined by the engine.</div>
+    <div class="card"><b>ROOT CAUSE</b>Production losses traced to equipment, staffing and material lots, with confirmed causes kept apart from suspected ones, plus 90-day failure history.</div>
+    <div class="card"><b>FINANCIAL IMPACT</b>Labor variance without double counting, scrap cost, cost per good unit, revenue at risk, and projected versus estimated savings.</div>
+    <div class="card"><b>DECISIONS</b>A management action register with owners, deadlines, evidence and confidence, plus structural fixes for the quarter.</div>
+  </div>
+  <p class="note">Demo. Chesapeake Specialty Foods, its customers and suppliers are fictional. Every figure is computed from seeded demo data. Also see the <a href="../">Warehouse Recap demo</a>.</p>
+</main>
+</body>
+</html>
