@@ -43,3 +43,17 @@ The theme music isn't in the repo; pass your own file to `mix.py`.
 Intro · top three · scorecard · labor · root cause · carriers · parcel cost · money left on the table · accuracy and inbound · in the building · carrier load plan · dock and freight · day ahead · decisions before 9 AM · this week · close
 
 `prototype/render.py` is the first 77-second prototype, kept for reference.
+
+## OpsCast food production demo (`food/`)
+
+A second configuration: Chesapeake Specialty Foods, a fictional contract snack manufacturer (4 lines, 2 shifts). Warehouse Recap files are untouched.
+
+```bash
+python3 food/seed.py db                         # 7 separate system DBs: erp, mes, lms, qms, inventory, finance, maintenance
+python3 food/engine.py db food_metrics.json     # cross-system findings + reconciliation checks (exits 1 if any fail)
+python3 food/narration.py food_metrics.json voice/requests/<id>.json
+python3 food/show.py render food_metrics.json out timings.json 0 1 ... 14
+python3 food/mix.py food_metrics.json timings.json voice/out/<id> theme.mp3 out/video.mp4 briefing.mp4
+```
+
+Published at `/food/` on the Pages site.
